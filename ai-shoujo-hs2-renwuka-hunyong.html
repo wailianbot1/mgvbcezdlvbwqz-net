@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女和 HS2 人物卡能混用吗：通用规则、放置目录与读不出来的排查清单</title>
+<meta name="description" content="AI少女和 HS2 人物卡能混用吗：通用规则、放置目录与读不出来的排查清单">
+<link rel="canonical" href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/ai-shoujo-hs2-renwuka-hunyong.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/">资料笔记</a></p>
+<h1>AI少女和 HS2 人物卡能混用吗：通用规则、放置目录与读不出来的排查清单</h1>
+<p>很多玩家在同时玩 AI 少女（AI-Shoujo）和 Honey Select 2（HS2）时，都会遇到同一个高频问题：这两款游戏看起来画风几乎一样，<strong>AI 少女的人物卡和 HS2 的人物卡到底能不能直接混用？</strong> 放到文件夹里为什么有时能读出来，有时却一片空白或者缺头发、缺衣服？本文把底层兼容规则、正确放置目录和常见报错排查一次讲透。</p>
+<p>先说明两句基础前提：AI 少女与 HS2 均只有 PC 版（Windows 系统），没有手机版，任何宣称手机端直接导入人物卡的教程都不可信；本文仅作玩家技术整理，与 ILLUSION、ILLGAMES 无隶属关系。</p>
+<h2>一、AI 少女和 HS2 人物卡能混用吗？结论与边界</h2>
+<p><strong>结论：本体基础人物卡大多可以互通，但涉及专属服装、发型和第三方模组（MOD）时不能保证 100% 完整还原。</strong></p>
+<p>原因在于两款作品使用了同源的写实引擎和相近的捏人骨骼结构，所以 PNG 格式的人物卡文件放进对方目录后，游戏通常都能识别出五官、体型和基础皮肤参数。但两代作品自带的原生服饰库、部分插件（例如高级材质编辑、骨骼滑块扩展、自定义发饰）并不完全一致。如果你直接把带大量 HS2 专属模组的卡片丢进 AI 少女，往往会出现模型能加载出来，但角色身上缺衣服、发型回退成默认款式、或者妆容贴图发白的情况。</p>
+<p>相反，如果是基于原版素材或两边整合包都自带的通用模组制作的卡片，直接复制过去基本就能正常显示。更详细的单作规则可分别查看 <a href="https://mgvbcezdlvbwqz.net/ai-shoujo/renwuka/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI 少女人物卡导入与使用说明</a> 和 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/renwuka/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 人物卡放置与管理指南</a>。</p>
+<h2>二、人物卡文件放哪里才正确</h2>
+<p>无论 AI 少女还是 HS2，人物卡本质上都是带有隐藏角色数据的 PNG 图片，<strong>千万不要用社交软件压缩转发，也不要用看图软件另存为 JPG</strong>，否则末尾的角色数据会被直接抹掉。</p>
+<p>正确放置路径如下（位于游戏根目录的 UserData 文件夹内）：</p>
+<ol><li><strong>女性角色卡</strong>：UserData/chara/female/</li><li><strong>男性角色卡</strong>：UserData/chara/male/</li><li><strong>服装搭配卡（Coordinate）</strong>：UserData/coordinate/female/ 或 male/</li><li><strong>工作室场景存档</strong>：UserData/studio/scene/</li></ol>
+<p>放好后如果游戏正在运行，部分整合包支持在选人界面直接刷新列表；若没刷新出来，关闭游戏重新启动即可。切记不要把角色卡放错到 coordinate 目录里，否则捏人界面永远扫不到。</p>
+<h2>三、放进目录后还是读不出来？按这 5 步排查</h2>
+<ol><li><strong>检查图片是否被二次压缩</strong>：右键查看 PNG 文件大小。正常人物卡通常在几百 KB 到数 MB 之间；如果只有几十 KB，或者扩展名被改成了 .jpg / .webp，说明数据已经损坏，只能重新获取原图。</li><li><strong>核对整合包模组是否齐全</strong>：如果卡片能看到缩略图，但点加载后提示缺失插件或模型穿模、缺衣，说明你当前整合包里缺少作者用到的 zipmod 文件。建议先了解 <a href="https://mgvbcezdlvbwqz.net/topic/mod-cards/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">人物卡与模组依赖关系汇总</a>，尽量选择模组库较全的大型整合包，避免手动逐个找零散文件。</li><li><strong>检查目录层级与路径编码</strong>：游戏根目录和 UserData 路径尽量保持纯英文，不要嵌套过深的中文文件夹，也不要把卡片直接塞在压缩包里没解压。</li><li><strong>确认游戏版本与插件更新</strong>：较新制作的人物卡可能依赖更新版的 BepInEx 或骨骼插件，老版本整合包直接读取容易触发兼容警告或直接跳过。</li><li><strong>区分角色卡与服装卡</strong>：人物卡里同时包含脸型和穿搭，服装卡只包含衣服；放错文件夹会导致界面不显示或读取报错。</li></ol>
+<h2>四、怎么减少“缺模组”带来的折腾</h2>
+<p>想要省心玩转大量精品人物卡，最有效的办法不是自己到处零散搜刮单个插件，而是直接选用模组库完整、提前做好兼容测试的 PC 整合包。你可以前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=mgvbc-20261219">幻境工坊整合包汇总页</a> 查看 AI 少女与 HS2 各版本整合包的包含内容与配置要求。如果平时浏览海外模组社区或同步资源时遇到网络波动，也可以参考 <a href="https://xiaoyaog.com/">海外网络加速说明</a> 保持连接顺畅。</p>
+<p>总结来说，AI 少女与 HS2 人物卡在基础捏人层面可以放心互通，但要保证服装和发型不缺失，核心还是选对目录、保留原始 PNG 文件，并配合模组齐全的 PC 整合包使用。</p>
+</body>
+</html>
