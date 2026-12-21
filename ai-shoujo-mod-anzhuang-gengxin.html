@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女 MOD 怎么安装、更新与设置：常用插件框架、服装包导入与冲突排查指南</title>
+<meta name="description" content="AI少女 MOD 怎么安装、更新与设置：常用插件框架、服装包导入与冲突排查指南">
+<link rel="canonical" href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/ai-shoujo-mod-anzhuang-gengxin.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/">资料笔记</a></p>
+<h1>AI少女 MOD 怎么安装、更新与设置：常用插件框架、服装包导入与冲突排查指南</h1>
+<p>很多玩家装好《AI少女》整合包、跑通基础流程后，下一步都会想给角色换上更多好看的服装、发型、饰品，或者通过功能插件优化光照、画质和工作室操作体验。但在实际折腾 MOD 时，经常会遇到放对文件夹却读不出来、更新完新 MOD 后游戏直接闪退、或者多个服装包互相冲突导致模型破图等问题。本文围绕 MOD 安装路径、更新顺序、参数设置和常见报错排查，整理一份可直接上手的实用指南。</p>
+<p>在正式操作前，先说明两项基础前提：</p>
+<ul><li>《AI少女》及所有配套整合包、MOD 资源<strong>只有 PC 版，没有手机版</strong>，无法在安卓或 iOS 手机上安装运行。</li><li>本文为玩家整理的技术与使用参考，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>，文中不提供任何第三方网盘或外部下载链接。</li></ul>
+<h2>一、先搞懂 AI少女 MOD 的核心目录结构</h2>
+<p>《AI少女》的 MOD 体系主要依赖 BepInEx 插件框架以及 Sideloader（侧载）机制，绝大多数玩家制作的服装、发型、地图和材质素材都是以 .zipmod 格式分发的，无需覆盖原版文件，管理起来相对安全：</p>
+<ol><li><strong>mods 目录（游戏根目录\mods\）</strong>：绝大多数 .zipmod 格式的服装包、饰品包、发型包和皮肤材质都直接放进这个文件夹。支持在内部按分类建纯英文子文件夹（例如 clothes、hair、accessories），方便后期清理和查冲突。</li><li><strong>BepInEx\plugins 目录</strong>：功能型扩展插件（通常为 .dll 文件）的存放位置，比如画质增强、镜头扩展、汉化加载器或工作室辅助工具。这类插件对框架版本要求较严格，切忌随意混放不同年份的旧版本 DLL。</li><li><strong>UserData 目录</strong>：存放你下载或自己制作的人物卡（UserData\chara\female / male）、场景卡、搭配套装以及插件配置文件。凡是做大版本更新前，第一步都应该把整个 UserData 备份到其他位置。</li></ol>
+<p>如果想进一步了解不同补丁与 MOD 的分类区别以及安装先后顺序，可以先对照查看 <a href="https://mgvbcezdlvbwqz.net/ai-shoujo/mod/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女 MOD 分类与使用说明</a> 以及 <a href="https://mgvbcezdlvbwqz.net/ai-shoujo/buding/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女补丁安装顺序与排查指南</a>。</p>
+<h2>二、安装与更新 MOD 的标准步骤（防炸档流程）</h2>
+<p>给整合包追加新服装包或升级插件时，最稳妥的做法是“小步增量、先备后装”：</p>
+<ul><li><strong>第一步：确认框架底座版本一致</strong>。大型整合包通常已经内置了较新的 BepInEx 与常用前置插件，添加新 MOD 前先看清作者标注的适用版本，不要用过时的老插件去覆盖整合包里的新 DLL，否则会导致整个侧载系统失效。</li><li><strong>第二步：按格式放入对应目录</strong>。拿到压缩包后先看清后缀：如果本身就是 .zipmod，直接复制到 mods 目录即可，<strong>千万不要把它再解压成一堆散文件</strong>；如果是普通压缩包，先解压查看里面是否包含 mods 或 BepInEx 目录结构，遇到解压报错可先按 <a href="https://mgvbcezdlvbwqz.net/guide/jieya/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">解压常见报错处理指南</a> 检查压缩软件和分卷完整性。</li><li><strong>第三步：排查重复 GUID 与同名旧包</strong>。更新某个服装包或饰品合集时，务必先删除 mods 里对应的旧版本 .zipmod 文件，再放新版本。同一个素材同时存在新旧两份，极易触发 ID 冲突，轻则服饰显示异常，重则捏人界面卡死。</li><li><strong>第四步：用游戏内设置界面微调插件参数</strong>。进入游戏后按下快捷键（整合包默认多为 F1）打开插件配置面板，可以按需开关高负载画质特效、关闭不必要的提示弹窗、调整加载缓存策略。电脑配置一般时，关闭多余的实时后期特效能明显提升帧率。</li></ul>
+<h2>三、人物卡读不出服装或报错怎么排查</h2>
+<p>很多玩家导入新人物卡后，发现角色身上光秃秃的，或者提示缺少某某 MOD，这通常是因为人物卡引用了当前整合包里未安装的服装或发型素材。排查顺序建议如下：</p>
+<ol><li>查看游戏加载日志或界面提示，确认缺失的是普通 .zipmod 素材还是某个核心功能插件。</li><li>核对人物卡是否放在了正确路径，避免把不同作品的人物卡混放错目录；具体路径与读取排错方法可查看 <a href="https://mgvbcezdlvbwqz.net/ai-shoujo/renwuka/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女人物卡存放路径与使用指引</a>。</li><li>如果新装一批服装包后游戏启动变慢或直接闪退，采用“二分法”排查：把刚放进 mods 的新文件先移出一半测试启动，几分钟内就能精准定位出冲突或损坏的那个 .zipmod 文件。</li></ol>
+<h2>四、获取整合包与配套说明</h2>
+<p>为了减少自己逐个折腾框架和排查插件冲突的时间，新手可以直接使用已经配置好主流框架与常用素材的 PC 整合包。你可以在 <a href="https://illusiong.com/?utm_source=github">幻境工坊主站</a> 查看已整理的 PC 版目录与对应说明。平时查阅海外插件更新说明时如果遇到网络访问不稳定，也可以参考 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">网络配置说明</a> 做好基础环境优化。</p>
+</body>
+</html>
