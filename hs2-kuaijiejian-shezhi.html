@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 快捷键一览与设置：捏人、工作室操作按键及快捷键打不开的排查方法</title>
+<meta name="description" content="HS2 快捷键一览与设置：捏人、工作室操作按键及快捷键打不开的排查方法">
+<link rel="canonical" href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/hs2-kuaijiejian-shezhi.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/">资料笔记</a></p>
+<h1>HS2 快捷键一览与设置：捏人、工作室操作按键及快捷键打不开的排查方法</h1>
+<p>《Honey Select 2》（简称 HS2）的操作大多可以用鼠标完成，但熟悉快捷键后，捏人时切换视角、在工作室里保存场景、打开插件设置面板都会快很多。不少玩家搜索 HS2 快捷键，是因为想知道各个按键分别对应什么功能，或者遇到按了快捷键却打不开插件面板、全屏切换无效等情况。本文整理常用快捷键的分类、设置入口和排查步骤。</p>
+<p>先说明两项基础前提：</p>
+<ul><li>HS2 及配套整合包<strong>仅限 PC（Windows 电脑）版，没有手机版</strong>，快捷键操作都基于电脑键盘和鼠标。</li><li>本文为玩家整理的使用参考，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>，文中不提供任何第三方网盘或外部下载链接。</li></ul>
+<h2>一、HS2 快捷键大致分三类</h2>
+<ol><li><strong>游戏本体操作键</strong>：例如移动视角、切换镜头、截图、切换全屏等，由游戏本身定义。不同版本和整合包的默认键位基本一致，但个别汉化或修改版本可能略有差异。</li><li><strong>工作室（Studio）操作键</strong>：工作室模式下有保存、读取场景、复制对象、切换移动和旋转工具、播放动作等快捷操作。做场景和动作编排时，熟练使用这些键可以明显提高效率。</li><li><strong>插件快捷键</strong>：整合包通常预装了 BepInEx 插件框架，很多插件会注册自己的快捷键，最常见的是打开插件设置面板的按键（多数整合包默认为 F1），以及部分画质、镜头插件的开关按键。</li></ol>
+<h2>二、怎么查看和修改插件快捷键</h2>
+<p>插件快捷键不是固定的，可以在设置面板里查看和修改：</p>
+<ol><li>进入游戏后按下插件设置面板的默认快捷键，打开配置窗口。</li><li>在窗口左侧按插件名称找到对应条目，每个插件下方会列出它注册的快捷键和当前键位。</li><li>点击键位后按下想要的新按键即可修改，修改后一般会自动保存到 BepInEx\config\ 下对应的配置文件里。</li><li>如果改乱了，可以删除对应插件的配置文件，下次启动时插件会重新生成默认设置。修改前建议先备份 BepInEx\config\ 整个文件夹。</li></ol>
+<p>插件的种类和用途可以参考 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/chajian/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 常用插件说明</a>，工作室的基础用法可参考 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/studio/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 工作室操作说明</a>。</p>
+<h2>三、快捷键打不开、按键没反应怎么排查</h2>
+<ul><li><strong>插件设置面板打不开</strong>：先确认整合包的 BepInEx 是否正常加载。游戏启动时如果出现黑色命令行窗口并输出加载信息，说明框架在工作；如果完全没有窗口，可能是框架文件缺失或被杀毒软件拦截。</li><li><strong>按键被其他软件占用</strong>：输入法切换、录屏软件、显卡驱动的覆盖层都可能占用 F1 等功能键。可以先退出这些后台程序，或者把插件快捷键改成其他不常用的组合键。</li><li><strong>全屏快捷键无效</strong>：部分整合包默认以窗口模式启动，可以在游戏启动器的设置里调整分辨率和全屏选项，相关设置方法可参考 <a href="https://mgvbcezdlvbwqz.net/guide/fenbianlv/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">分辨率设置说明</a>。</li><li><strong>按键突然全部没反应</strong>：先检查键盘本身是否正常，再看游戏窗口是否处于焦点状态；如果是更新插件后出现的，可以把最近更新的插件移出 BepInEx\plugins\ 测试。</li><li><strong>游戏闪退或白屏</strong>：快捷键问题有时和启动异常同时出现，可以按 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/shantui/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 闪退排查说明</a> 先把启动问题解决。</li></ul>
+<h2>四、工作室快捷操作的实用建议</h2>
+<p>在工作室里编排场景时，建议先记住几个高频操作：切换移动、旋转、缩放工具，复制当前选中的对象，以及保存场景。保存场景时养成定期手动保存的习惯，避免长时间编辑后因为闪退丢失进度。场景文件和动作文件都存放在 UserData 下，重要作品建议另外备份一份。</p>
+<p>如果还在挑选整合包版本，可以先看 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/zhenghe/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 整合包对比与选型说明</a>，不同版本预装的插件和默认快捷键可能略有不同。</p>
+<h2>五、获取 PC 整合包与说明</h2>
+<p>想直接使用已经配置好插件框架和常用功能的 PC 整合包，可以在 <a href="https://illusiong.com/?utm_source=github">幻境工坊主站</a> 查看已整理的 PC 版目录和对应说明。查阅海外插件说明时如果网络访问不稳定，也可以参考 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">网络配置说明</a> 做好基础环境准备。</p>
+<p>再次提醒：HS2 及相关整合包<strong>仅限 PC（Windows 电脑）版，没有手机版</strong>；本文<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>。</p>
+</body>
+</html>
