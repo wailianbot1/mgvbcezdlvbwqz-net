@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 插件汉化、工作室卡顿与进游戏掉帧排查：BepInEx 配置与画面优化指南</title>
+<meta name="description" content="HS2 插件汉化、工作室卡顿与进游戏掉帧排查：BepInEx 配置与画面优化指南">
+<link rel="canonical" href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/hs2-chajian-hanhua-kadun.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/">资料笔记</a></p>
+<h1>HS2 插件汉化、工作室卡顿与进游戏掉帧排查：BepInEx 配置与画面优化指南</h1>
+<p>玩《Honey Select 2》（HS2）时，很多玩家在安装完整合包后都会遇到三类典型问题：一是按 F1 打开插件设置面板后满屏英文，不知道怎么配合汉化补丁看懂各项开关；二是一进游戏或切场景就明显卡顿掉帧；三是打开工作室（StudioNeoV2）加载大型场景时帧率骤降甚至无响应。本文结合常见整合包结构，整理一份清晰的排查与优化思路。</p>
+<p>开始前先明确两项前提：</p>
+<ul><li>HS2 本体、工作室及配套整合包<strong>仅限 PC（Windows 电脑）版，没有手机版</strong>，下文所有目录与优化操作均针对 Windows 电脑。</li><li>本文为玩家整理的技术使用参考，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>，文中不提供任何第三方网盘或外部下载链接。</li></ul>
+<h2>一、HS2 插件汉化放在哪里？为什么部分菜单还是英文？</h2>
+<p>目前主流 HS2 整合包均基于 BepInEx 框架运行，文本翻译主要由 XUnity.AutoTranslator 插件配合本地词库完成。</p>
+<ol><li><strong>插件本体与配置目录</strong>：插件 DLL 位于 BepInEx\plugins\，对应配置文件在 BepInEx\config\。</li><li><strong>汉化文本目录</strong>：翻译词库通常存放在 BepInEx\Translation\zh-CN\Text\。如果主菜单已经汉化，但某个冷门插件的 F1 设置项仍是英文，通常是因为该插件词条尚未收录进当前词库，并非汉化失效。</li><li><strong>注意事项</strong>：不要把不同年代、不同打包者的汉化补丁直接互相覆盖，否则容易导致配置文件冲突、界面乱码或字体缺失。想了解常见插件分类和汉化结构，可对照 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/chajian/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">HS2 常用插件说明</a> 与 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/hanhua/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">HS2 汉化说明</a>。</li></ol>
+<h2>二、HS2 一进游戏就卡顿掉帧，按这四步排查</h2>
+<ol><li><strong>确认运行在独立显卡上</strong>：笔记本或带核显的台式机经常默认用核显启动游戏。在 Windows 设置的「图形设置」中手动把游戏主程序设为「高性能（独立显卡）」，能解决一半以上的开局卡顿。</li><li><strong>关闭或降低超高耗能画质项</strong>：部分整合包默认开启了高倍率抗锯齿、高分辨率阴影或实时景深插件。先在启动器里选择适中分辨率，进入游戏后按 F1 检查画质增强类插件（如 Graphics 或 DHH），把超高阴影、全局反射和动态模糊调低一档，帧率提升非常明显。</li><li><strong>检查硬盘位置与虚拟内存</strong>：HS2 整合包体量较大，包含大量压缩包形式的 MOD。把游戏放在固态硬盘（SSD）上，并确保系统盘留出足够虚拟内存，可以显著减少切场景和加载人物卡时的瞬间卡死。</li><li><strong>避免同时挂载过多闲置 MOD</strong>：mods 文件夹里塞进几百 GB 长期不用的服装包，会拉长启动索引时间并占用大量内存。更多通用卡顿优化可参考 <a href="https://mgvbcezdlvbwqz.net/guide/kadun/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">游戏卡顿与帧率优化指南</a>。</li></ol>
+<h2>三、HS2 工作室（StudioNeoV2）是干嘛的？为什么比本体更容易卡？</h2>
+<p>工作室模式相当于独立的 3D 场景与动作编排工具，支持同时导入多名角色、自定义灯光、搭建建筑与道具、制作动画和截图。它比本体更吃显卡和内存，主要原因在于工作室默认加载了大量额外道具清单，且场景里多盏实时投影灯光叠加会成倍增加渲染开销。</p>
+<p>实用优化建议：</p>
+<ul><li>搭建场景阶段先临时关闭高阶光影和后期滤镜，全部摆好位、准备最终截图前再开启；</li><li>控制单个场景中的实时阴影光源数量，非主光源关闭阴影投射；</li><li>定期保存场景文件，避免一次性导入过多高面数道具导致显存溢出。</li></ul>
+<p>关于工作室基础操作入口，可查看 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/studio/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">HS2 工作室使用说明</a>；如果本地版本过旧、插件冲突严重，建议直接参考 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/zhenghe/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">HS2 整合包选择指南</a> 换用结构更干净的完整版本。</p>
+<h2>四、哪里查看整理好的 PC 版整合资源？</h2>
+<p>如果想省去手动排查插件版本和汉化冲突的时间，可直接访问 <a href="https://illusiong.com/?utm_source=github">幻境工坊</a> 查看对应的 PC 整合包说明与更新记录，也可以从 <a href="https://illusiong.com/?utm_source=github">幻境工坊资源入口</a> 按作品分类检索自己需要的版本。</p>
+</body>
+</html>
