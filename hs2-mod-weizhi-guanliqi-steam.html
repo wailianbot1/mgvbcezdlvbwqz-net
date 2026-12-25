@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 MOD 文件放哪里、怎么用管理器整理：加载不出来、重复 MOD 排查与 Steam 版装 MOD 注意</title>
+<meta name="description" content="HS2 MOD 文件放哪里、怎么用管理器整理：加载不出来、重复 MOD 排查与 Steam 版装 MOD 注意">
+<link rel="canonical" href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/hs2-mod-weizhi-guanliqi-steam.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/mgvbcezdlvbwqz-net/">资料笔记</a></p>
+<h1>HS2 MOD 文件放哪里、怎么用管理器整理：加载不出来、重复 MOD 排查与 Steam 版装 MOD 注意</h1>
+<p>给《Honey Select 2》（简称 HS2）加服装、发型、配件和场景，是很多玩家装好整合包之后的第一步。实际操作时常见的疑问有：下载的 MOD 文件应该放在哪个文件夹，MOD 管理器怎么用，放进去以后游戏里却看不到，列表里出现重复项，以及用 Steam 版的玩家能不能照同样的方法装 MOD。本文按存放位置、整理方法、排查顺序和 Steam 版的区别整理一份说明。</p>
+<p>先说明两项基础前提：</p>
+<ul><li>HS2 本体、整合包和各类 MOD <strong>仅限 PC（Windows 电脑）版，没有手机版</strong>，手机和平板上无法安装运行。</li><li>本文为玩家整理的使用参考，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>，文中不提供任何第三方网盘或外部下载链接。</li></ul>
+<h2>一、HS2 MOD 文件放哪里</h2>
+<p>HS2 的扩展内容按文件类型分开放：</p>
+<ol><li><strong>资源 MOD（.zipmod）</strong>：服装、发型、配件、地图和贴图大多是 .zipmod 文件，放在游戏根目录的 mods 文件夹。文件本身就是压缩格式，整个放进去即可，不要再解压。可以在 mods 里按类别建英文子文件夹，例如 clothes、hair、accessory，以后查找和清理都更方便。</li><li><strong>功能插件（.dll）</strong>：汉化、截图、材质编辑、配件扩展等插件放在 BepInEx\plugins。插件对框架版本比较敏感，不同版本混放容易启动报错。</li><li><strong>人物卡和场景卡</strong>：人物卡放在 UserData\chara\female 或 male，工作室场景放在 UserData\studio\scene。</li></ol>
+<p>如果拿到的是一个普通压缩包，先解压看结构：里面直接是 .zipmod 就放进 mods；里面有 BepInEx 或 mods 文件夹，就按原有层级合并到游戏根目录。更完整的分类表和安装步骤见 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/mod/?utm_source=github">HS2 MOD 存放位置与安装排查</a>。</p>
+<h2>二、MOD 管理器怎么用</h2>
+<p>MOD 多了以后，靠手动翻文件夹很难判断哪些是重复的、哪些已经不用。常见的管理器（例如 KKManager）可以列出 mods 里的 zipmod，显示名称、作者和版本，帮助找出同一 MOD 的新旧版本，也可以批量检查更新。使用时注意：</p>
+<ul><li>管理器只是查看和整理工具，MOD 是否生效仍取决于文件是否放在正确目录；</li><li>清理重复项时优先选择「移出」而不是直接删除，先放到游戏目录外的备份文件夹；</li><li>整理前后各启动一次游戏，确认常用人物卡没有出现缺失提示。</li></ul>
+<h2>三、MOD 加载不出来、出现重复怎么办</h2>
+<ul><li><strong>加载不出来</strong>：先看后缀是不是 .zipmod，有没有被解压成散文件；再确认放的是 mods 而不是 BepInEx；最后确认整合包带有读取 zipmod 的 Sideloader 插件。</li><li><strong>重复 MOD</strong>：同一 MOD 的新旧版本同时存在时，列表会出现重复项，日志里常有 duplicate 提示。按文件名排序找出旧版本，移出后重启测试。</li><li><strong>人物卡提示缺少 MOD</strong>：说明人物卡用了你没有安装的素材，按提示补上对应 MOD，或在捏人里换成已有素材。人物卡的存放见 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/renwuka/?utm_source=github">HS2 人物卡说明</a>。</li><li><strong>装多了变卡</strong>：mods 文件夹过大时启动很慢，把暂时不用的分类移出去，游戏放在固态硬盘上。</li></ul>
+<p>插件和 MOD 的区别、F1 设置面板的用法，可以参考 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/chajian/?utm_source=github">HS2 插件说明</a>。</p>
+<h2>四、Steam 版装 MOD 要注意什么</h2>
+<p>Steam 上架的 HS2 是面向海外的英文版，只带游戏本体，没有预装插件框架和 MOD。想在 Steam 版上装 MOD，需要自己安装对应 HS2 的 BepInEx 框架和插件；改装前先备份整个游戏目录，因为 Steam 校验文件时可能覆盖改动。英文版和中文整合包在语言、MOD 和启动方式上的区别，见 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/steam/?utm_source=github">HS2 Steam 版与整合包区别说明</a>。</p>
+<p>如果不想逐个找 MOD、试兼容，可以直接使用已经带好常用 MOD、插件和汉化的整合包，版本怎么选见 <a href="https://mgvbcezdlvbwqz.net/honey-select-2/zhenghe/?utm_source=github">HS2 整合包对比</a>，网站首页 <a href="https://mgvbcezdlvbwqz.net/?utm_source=github">幻境工坊</a> 也整理了各作品的入口。</p>
+<h2>五、获取 PC 整合包</h2>
+<p>已整理好的 HS2 PC 版整合包和更新说明，可以在 <a href="https://illusiong.com/?utm_source=github">幻境工坊主站</a> 查看，也可以从 <a href="https://illusiong.com/?utm_source=github">幻境工坊资源入口</a> 按作品分类查找。</p>
+<p>再次提醒：HS2 及相关整合包、MOD <strong>仅限 PC（Windows 电脑）版，没有手机版</strong>；本文<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>。</p>
+</body>
+</html>
